@@ -1,0 +1,28 @@
+
+functions:
+  current_datetime:
+    _type: current_datetime
+  text_file_ingest:
+    _type: text_file_ingest
+    ingest_glob: ./examples/text_file_ingest/data/iot/*.pdf
+    description: "Ingests text files from a specified directory and makes their content searchable."
+    embedder_name: nv-embedqa-e5-v5
+    chunk_size: 512
+
+llms:
+  nim_llm:
+    _type: nim
+    model_name: meta/llama-3.1-70b-instruct
+    temperature: 0.0
+
+embedders:
+  nv-embedqa-e5-v5:
+    _type: nim
+    model_name: nvidia/nv-embedqa-e5-v5
+
+workflow:
+  _type: react_agent
+  llm_name: nim_llm
+  tool_names: [current_datetime, text_file_ingest]
+  verbose: true
+  parse_agent_response_max_retries: 3
